@@ -1,0 +1,13 @@
+# the automata the scanner runs, in order of priority (the first one wins when two match the same text)
+# automaton                          what it does
+automata/string.fa                   string
+automata/bad_string.fa               bad_string
+automata/unterminated_string.fa      error unterminated string %s
+automata/address.fa                  address
+automata/address_shape.fa            error invalid address %s
+automata/address_letters.fa          error invalid address %s
+automata/number.fa                   number
+automata/leading_zero.fa             error number with a leading zero %s
+automata/digit_identifier.fa         error invalid identifier %s (starts with a digit)
+automata/underscore_identifier.fa    error invalid identifier %s (starts with an underscore)
+automata/identifier.fa               identifier

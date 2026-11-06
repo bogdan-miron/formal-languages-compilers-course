@@ -1,0 +1,9 @@
+Lexical error, line 2: invalid token 007
+Lexical error, line 3: invalid token 12ab
+Lexical error, line 4: invalid token _tmp
+Lexical error, line 5: invalid token "unterminated
+Lexical error, line 6: invalid token "bad\char"
+Lexical error, line 7: invalid token 10.0.0.5abc
+Lexical error, line 9: invalid token 10.0.0.1/245
+Lexical error, line 10: invalid character '\' in comment
+Lexical error, line 11: unexpected character '@'

@@ -1,0 +1,9 @@
+# unterminated_string: a quote and anything except a quote or the end of the line, no closing quote
+name unterminated_string
+symbol quote "
+symbol other \x00-\x09 \x0b-\x0c \x0e-\x21 \x23-\xff
+states Q0 Q1
+start Q0
+final Q1
+Q0 quote Q1
+Q1 other Q1

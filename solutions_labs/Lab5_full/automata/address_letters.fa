@@ -1,0 +1,32 @@
+# address_letters: the same shape as address_shape, followed by a letter or underscore and then
+# letters, digits and underscores (like 10.0.0.5abc)
+name address_letters
+symbol digit 0-9
+symbol dot .
+symbol slash /
+symbol letter A-Z a-z
+symbol underscore _
+states Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 Q9 Q10
+start Q0
+final Q10
+Q0 digit Q1
+Q1 digit Q1
+Q1 dot Q2
+Q2 digit Q3
+Q3 digit Q3
+Q3 dot Q4
+Q4 digit Q5
+Q5 digit Q5
+Q5 dot Q6
+Q6 digit Q7
+Q7 digit Q7
+Q7 slash Q8
+Q8 digit Q9
+Q9 digit Q9
+Q7 letter Q10
+Q7 underscore Q10
+Q9 letter Q10
+Q9 underscore Q10
+Q10 letter Q10
+Q10 digit Q10
+Q10 underscore Q10

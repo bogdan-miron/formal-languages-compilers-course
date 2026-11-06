@@ -1,0 +1,11 @@
+# bad_string: a quote, anything except a quote or the end of the line, and a closing quote
+# it matches every string, so rules.txt lists string.fa first. it only wins for strings with a bad character
+name bad_string
+symbol quote "
+symbol other \x00-\x09 \x0b-\x0c \x0e-\x21 \x23-\xff
+states Q0 Q1 Q2
+start Q0
+final Q2
+Q0 quote Q1
+Q1 other Q1
+Q1 quote Q2

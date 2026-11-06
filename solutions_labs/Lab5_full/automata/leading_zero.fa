@@ -1,0 +1,12 @@
+# leading_zero: a 0 followed by one or more digits (like 007)
+name leading_zero
+symbol zero 0
+symbol nonzero 1-9
+states Q0 Q1 Q2
+start Q0
+final Q2
+Q0 zero Q1
+Q1 zero Q2
+Q1 nonzero Q2
+Q2 zero Q2
+Q2 nonzero Q2

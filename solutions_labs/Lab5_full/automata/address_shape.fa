@@ -1,0 +1,23 @@
+# address_shape: four groups of digits separated by dots and an optional / and digits
+# any number of digits, so it also matches addresses with a wrong number of digits
+name address_shape
+symbol digit 0-9
+symbol dot .
+symbol slash /
+states Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 Q9
+start Q0
+final Q7 Q9
+Q0 digit Q1
+Q1 digit Q1
+Q1 dot Q2
+Q2 digit Q3
+Q3 digit Q3
+Q3 dot Q4
+Q4 digit Q5
+Q5 digit Q5
+Q5 dot Q6
+Q6 digit Q7
+Q7 digit Q7
+Q7 slash Q8
+Q8 digit Q9
+Q9 digit Q9
