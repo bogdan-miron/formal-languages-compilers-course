@@ -1,0 +1,2 @@
+rule web = tcp from any to 10.0.0.1 port 80
+rule ssh = allow tcp from any to 10.0.0.2 port 22

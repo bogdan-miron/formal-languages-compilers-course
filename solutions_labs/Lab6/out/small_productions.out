@@ -1,0 +1,47 @@
+string of productions, in the order the parser used them:
+(read from the end to the start it is the rightmost derivation)
+
+75 70 67 63 61 58 56 48 46 45 43 41 40 38 37 26 5 85 80 70 67 63 61 58 56 48 46 45 43 41 40 
+38 37 36 34 9 3 2 2 1 
+
+40 productions:
+  75  primary -> number
+  70  postfix_tail -> epsilon
+  67  factor -> primary postfix_tail
+  63  term_tail -> epsilon
+  61  term -> factor term_tail
+  58  arith_tail -> epsilon
+  56  arith_expr -> term arith_tail
+  48  comparison_tail -> epsilon
+  46  comparison -> arith_expr comparison_tail
+  45  not_expr -> comparison
+  43  and_tail -> epsilon
+  41  and_expr -> not_expr and_tail
+  40  or_tail -> epsilon
+  38  or_expr -> and_expr or_tail
+  37  expression -> or_expr
+  26  assign_stmt -> identifier "=" expression
+   5  statement -> assign_stmt
+  85  call_opt -> epsilon
+  80  primary -> identifier call_opt
+  70  postfix_tail -> epsilon
+  67  factor -> primary postfix_tail
+  63  term_tail -> epsilon
+  61  term -> factor term_tail
+  58  arith_tail -> epsilon
+  56  arith_expr -> term arith_tail
+  48  comparison_tail -> epsilon
+  46  comparison -> arith_expr comparison_tail
+  45  not_expr -> comparison
+  43  and_tail -> epsilon
+  41  and_expr -> not_expr and_tail
+  40  or_tail -> epsilon
+  38  or_expr -> and_expr or_tail
+  37  expression -> or_expr
+  36  print_tail -> epsilon
+  34  print_stmt -> "print" expression print_tail
+   9  statement -> print_stmt
+   3  statement_list -> epsilon
+   2  statement_list -> statement statement_list
+   2  statement_list -> statement statement_list
+   1  program -> statement_list

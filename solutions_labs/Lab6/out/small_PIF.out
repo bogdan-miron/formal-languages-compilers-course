@@ -1,0 +1,6 @@
+token                        code  ST position
+x                               0  (9,0)
+=                              31  -
+5                               1  (16,0)
+print                          22  -
+x                               0  (9,0)
