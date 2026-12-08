@@ -1,0 +1,342 @@
+string of productions, in the order the parser used them:
+(read from the end to the start it is the rightmost derivation)
+
+77 70 67 63 61 58 56 48 46 45 43 41 40 38 37 26 5 77 70 67 63 61 58 56 48 46 45 43 41 40 38 
+37 26 5 11 13 18 19 22 25 20 10 4 11 13 19 18 22 25 20 10 4 11 13 19 18 22 25 20 10 4 12 16 
+19 19 21 10 4 76 70 67 63 61 58 56 48 46 45 43 41 40 38 37 36 34 9 33 8 85 80 70 67 63 61 58 
+56 48 46 45 43 41 40 38 37 89 86 84 80 70 67 63 61 58 56 49 93 79 70 67 63 61 58 56 47 46 45 
+43 41 40 38 37 76 70 67 63 61 58 56 48 46 45 43 41 40 38 37 85 80 70 67 63 61 58 56 48 46 45 
+43 41 40 38 37 89 86 84 80 70 67 63 61 58 56 48 46 45 43 41 40 38 37 36 35 34 9 3 2 85 80 71 
+70 68 67 63 61 58 56 55 85 80 70 67 63 61 58 56 47 46 45 43 41 40 38 37 76 70 67 63 61 58 56 
+48 46 45 43 41 40 38 37 85 80 71 70 68 67 63 61 58 56 48 46 45 43 41 40 38 37 36 35 34 9 3 
+2 76 70 67 63 61 58 56 48 46 45 43 41 40 38 37 85 80 70 67 63 61 58 56 48 46 45 43 41 40 38 
+37 89 86 84 80 70 67 63 61 58 56 48 46 45 43 41 40 38 37 36 35 34 9 3 2 28 27 6 3 2 28 27 6 
+3 2 2 2 2 2 2 2 2 2 1 
+
+326 productions:
+  77  primary -> address
+  70  postfix_tail -> epsilon
+  67  factor -> primary postfix_tail
+  63  term_tail -> epsilon
+  61  term -> factor term_tail
+  58  arith_tail -> epsilon
+  56  arith_expr -> term arith_tail
+  48  comparison_tail -> epsilon
+  46  comparison -> arith_expr comparison_tail
+  45  not_expr -> comparison
+  43  and_tail -> epsilon
+  41  and_expr -> not_expr and_tail
+  40  or_tail -> epsilon
+  38  or_expr -> and_expr or_tail
+  37  expression -> or_expr
+  26  assign_stmt -> identifier "=" expression
+   5  statement -> assign_stmt
+  77  primary -> address
+  70  postfix_tail -> epsilon
+  67  factor -> primary postfix_tail
+  63  term_tail -> epsilon
+  61  term -> factor term_tail
+  58  arith_tail -> epsilon
+  56  arith_expr -> term arith_tail
+  48  comparison_tail -> epsilon
+  46  comparison -> arith_expr comparison_tail
+  45  not_expr -> comparison
+  43  and_tail -> epsilon
+  41  and_expr -> not_expr and_tail
+  40  or_tail -> epsilon
+  38  or_expr -> and_expr or_tail
+  37  expression -> or_expr
+  26  assign_stmt -> identifier "=" expression
+   5  statement -> assign_stmt
+  11  action -> "allow"
+  13  protocol_spec -> "tcp"
+  18  addr_spec -> identifier
+  19  addr_spec -> "any"
+  22  port_value -> number
+  25  port_range_opt -> epsilon
+  20  port_opt -> "port" port_value port_range_opt
+  10  rule_stmt -> "rule" identifier "=" action protocol_spec "from" addr_spec "to" addr_spec port_opt
+   4  statement -> rule_stmt
+  11  action -> "allow"
+  13  protocol_spec -> "tcp"
+  19  addr_spec -> "any"
+  18  addr_spec -> identifier
+  22  port_value -> number
+  25  port_range_opt -> epsilon
+  20  port_opt -> "port" port_value port_range_opt
+  10  rule_stmt -> "rule" identifier "=" action protocol_spec "from" addr_spec "to" addr_spec port_opt
+   4  statement -> rule_stmt
+  11  action -> "allow"
+  13  protocol_spec -> "tcp"
+  19  addr_spec -> "any"
+  18  addr_spec -> identifier
+  22  port_value -> number
+  25  port_range_opt -> epsilon
+  20  port_opt -> "port" port_value port_range_opt
+  10  rule_stmt -> "rule" identifier "=" action protocol_spec "from" addr_spec "to" addr_spec port_opt
+   4  statement -> rule_stmt
+  12  action -> "deny"
+  16  protocol_spec -> "any"
+  19  addr_spec -> "any"
+  19  addr_spec -> "any"
+  21  port_opt -> epsilon
+  10  rule_stmt -> "rule" identifier "=" action protocol_spec "from" addr_spec "to" addr_spec port_opt
+   4  statement -> rule_stmt
+  76  primary -> string
+  70  postfix_tail -> epsilon
+  67  factor -> primary postfix_tail
+  63  term_tail -> epsilon
+  61  term -> factor term_tail
+  58  arith_tail -> epsilon
+  56  arith_expr -> term arith_tail
+  48  comparison_tail -> epsilon
+  46  comparison -> arith_expr comparison_tail
+  45  not_expr -> comparison
+  43  and_tail -> epsilon
+  41  and_expr -> not_expr and_tail
+  40  or_tail -> epsilon
+  38  or_expr -> and_expr or_tail
+  37  expression -> or_expr
+  36  print_tail -> epsilon
+  34  print_stmt -> "print" expression print_tail
+   9  statement -> print_stmt
+  33  input_stmt -> "input" identifier
+   8  statement -> input_stmt
+  85  call_opt -> epsilon
+  80  primary -> identifier call_opt
+  70  postfix_tail -> epsilon
+  67  factor -> primary postfix_tail
+  63  term_tail -> epsilon
+  61  term -> factor term_tail
+  58  arith_tail -> epsilon
+  56  arith_expr -> term arith_tail
+  48  comparison_tail -> epsilon
+  46  comparison -> arith_expr comparison_tail
+  45  not_expr -> comparison
+  43  and_tail -> epsilon
+  41  and_expr -> not_expr and_tail
+  40  or_tail -> epsilon
+  38  or_expr -> and_expr or_tail
+  37  expression -> or_expr
+  89  argument_tail -> epsilon
+  86  argument_list -> expression argument_tail
+  84  call_opt -> "(" argument_list ")"
+  80  primary -> identifier call_opt
+  70  postfix_tail -> epsilon
+  67  factor -> primary postfix_tail
+  63  term_tail -> epsilon
+  61  term -> factor term_tail
+  58  arith_tail -> epsilon
+  56  arith_expr -> term arith_tail
+  49  comp_op -> "=="
+  93  verdict -> "allow"
+  79  primary -> verdict
+  70  postfix_tail -> epsilon
+  67  factor -> primary postfix_tail
+  63  term_tail -> epsilon
+  61  term -> factor term_tail
+  58  arith_tail -> epsilon
+  56  arith_expr -> term arith_tail
+  47  comparison_tail -> comp_op arith_expr
+  46  comparison -> arith_expr comparison_tail
+  45  not_expr -> comparison
+  43  and_tail -> epsilon
+  41  and_expr -> not_expr and_tail
+  40  or_tail -> epsilon
+  38  or_expr -> and_expr or_tail
+  37  expression -> or_expr
+  76  primary -> string
+  70  postfix_tail -> epsilon
+  67  factor -> primary postfix_tail
+  63  term_tail -> epsilon
+  61  term -> factor term_tail
+  58  arith_tail -> epsilon
+  56  arith_expr -> term arith_tail
+  48  comparison_tail -> epsilon
+  46  comparison -> arith_expr comparison_tail
+  45  not_expr -> comparison
+  43  and_tail -> epsilon
+  41  and_expr -> not_expr and_tail
+  40  or_tail -> epsilon
+  38  or_expr -> and_expr or_tail
+  37  expression -> or_expr
+  85  call_opt -> epsilon
+  80  primary -> identifier call_opt
+  70  postfix_tail -> epsilon
+  67  factor -> primary postfix_tail
+  63  term_tail -> epsilon
+  61  term -> factor term_tail
+  58  arith_tail -> epsilon
+  56  arith_expr -> term arith_tail
+  48  comparison_tail -> epsilon
+  46  comparison -> arith_expr comparison_tail
+  45  not_expr -> comparison
+  43  and_tail -> epsilon
+  41  and_expr -> not_expr and_tail
+  40  or_tail -> epsilon
+  38  or_expr -> and_expr or_tail
+  37  expression -> or_expr
+  89  argument_tail -> epsilon
+  86  argument_list -> expression argument_tail
+  84  call_opt -> "(" argument_list ")"
+  80  primary -> identifier call_opt
+  70  postfix_tail -> epsilon
+  67  factor -> primary postfix_tail
+  63  term_tail -> epsilon
+  61  term -> factor term_tail
+  58  arith_tail -> epsilon
+  56  arith_expr -> term arith_tail
+  48  comparison_tail -> epsilon
+  46  comparison -> arith_expr comparison_tail
+  45  not_expr -> comparison
+  43  and_tail -> epsilon
+  41  and_expr -> not_expr and_tail
+  40  or_tail -> epsilon
+  38  or_expr -> and_expr or_tail
+  37  expression -> or_expr
+  36  print_tail -> epsilon
+  35  print_tail -> "," expression print_tail
+  34  print_stmt -> "print" expression print_tail
+   9  statement -> print_stmt
+   3  statement_list -> epsilon
+   2  statement_list -> statement statement_list
+  85  call_opt -> epsilon
+  80  primary -> identifier call_opt
+  71  field_name -> "src"
+  70  postfix_tail -> epsilon
+  68  postfix_tail -> "." field_name postfix_tail
+  67  factor -> primary postfix_tail
+  63  term_tail -> epsilon
+  61  term -> factor term_tail
+  58  arith_tail -> epsilon
+  56  arith_expr -> term arith_tail
+  55  comp_op -> "within"
+  85  call_opt -> epsilon
+  80  primary -> identifier call_opt
+  70  postfix_tail -> epsilon
+  67  factor -> primary postfix_tail
+  63  term_tail -> epsilon
+  61  term -> factor term_tail
+  58  arith_tail -> epsilon
+  56  arith_expr -> term arith_tail
+  47  comparison_tail -> comp_op arith_expr
+  46  comparison -> arith_expr comparison_tail
+  45  not_expr -> comparison
+  43  and_tail -> epsilon
+  41  and_expr -> not_expr and_tail
+  40  or_tail -> epsilon
+  38  or_expr -> and_expr or_tail
+  37  expression -> or_expr
+  76  primary -> string
+  70  postfix_tail -> epsilon
+  67  factor -> primary postfix_tail
+  63  term_tail -> epsilon
+  61  term -> factor term_tail
+  58  arith_tail -> epsilon
+  56  arith_expr -> term arith_tail
+  48  comparison_tail -> epsilon
+  46  comparison -> arith_expr comparison_tail
+  45  not_expr -> comparison
+  43  and_tail -> epsilon
+  41  and_expr -> not_expr and_tail
+  40  or_tail -> epsilon
+  38  or_expr -> and_expr or_tail
+  37  expression -> or_expr
+  85  call_opt -> epsilon
+  80  primary -> identifier call_opt
+  71  field_name -> "src"
+  70  postfix_tail -> epsilon
+  68  postfix_tail -> "." field_name postfix_tail
+  67  factor -> primary postfix_tail
+  63  term_tail -> epsilon
+  61  term -> factor term_tail
+  58  arith_tail -> epsilon
+  56  arith_expr -> term arith_tail
+  48  comparison_tail -> epsilon
+  46  comparison -> arith_expr comparison_tail
+  45  not_expr -> comparison
+  43  and_tail -> epsilon
+  41  and_expr -> not_expr and_tail
+  40  or_tail -> epsilon
+  38  or_expr -> and_expr or_tail
+  37  expression -> or_expr
+  36  print_tail -> epsilon
+  35  print_tail -> "," expression print_tail
+  34  print_stmt -> "print" expression print_tail
+   9  statement -> print_stmt
+   3  statement_list -> epsilon
+   2  statement_list -> statement statement_list
+  76  primary -> string
+  70  postfix_tail -> epsilon
+  67  factor -> primary postfix_tail
+  63  term_tail -> epsilon
+  61  term -> factor term_tail
+  58  arith_tail -> epsilon
+  56  arith_expr -> term arith_tail
+  48  comparison_tail -> epsilon
+  46  comparison -> arith_expr comparison_tail
+  45  not_expr -> comparison
+  43  and_tail -> epsilon
+  41  and_expr -> not_expr and_tail
+  40  or_tail -> epsilon
+  38  or_expr -> and_expr or_tail
+  37  expression -> or_expr
+  85  call_opt -> epsilon
+  80  primary -> identifier call_opt
+  70  postfix_tail -> epsilon
+  67  factor -> primary postfix_tail
+  63  term_tail -> epsilon
+  61  term -> factor term_tail
+  58  arith_tail -> epsilon
+  56  arith_expr -> term arith_tail
+  48  comparison_tail -> epsilon
+  46  comparison -> arith_expr comparison_tail
+  45  not_expr -> comparison
+  43  and_tail -> epsilon
+  41  and_expr -> not_expr and_tail
+  40  or_tail -> epsilon
+  38  or_expr -> and_expr or_tail
+  37  expression -> or_expr
+  89  argument_tail -> epsilon
+  86  argument_list -> expression argument_tail
+  84  call_opt -> "(" argument_list ")"
+  80  primary -> identifier call_opt
+  70  postfix_tail -> epsilon
+  67  factor -> primary postfix_tail
+  63  term_tail -> epsilon
+  61  term -> factor term_tail
+  58  arith_tail -> epsilon
+  56  arith_expr -> term arith_tail
+  48  comparison_tail -> epsilon
+  46  comparison -> arith_expr comparison_tail
+  45  not_expr -> comparison
+  43  and_tail -> epsilon
+  41  and_expr -> not_expr and_tail
+  40  or_tail -> epsilon
+  38  or_expr -> and_expr or_tail
+  37  expression -> or_expr
+  36  print_tail -> epsilon
+  35  print_tail -> "," expression print_tail
+  34  print_stmt -> "print" expression print_tail
+   9  statement -> print_stmt
+   3  statement_list -> epsilon
+   2  statement_list -> statement statement_list
+  28  else_part -> "else" statement_list
+  27  if_stmt -> "if" expression "then" statement_list else_part "end"
+   6  statement -> if_stmt
+   3  statement_list -> epsilon
+   2  statement_list -> statement statement_list
+  28  else_part -> "else" statement_list
+  27  if_stmt -> "if" expression "then" statement_list else_part "end"
+   6  statement -> if_stmt
+   3  statement_list -> epsilon
+   2  statement_list -> statement statement_list
+   2  statement_list -> statement statement_list
+   2  statement_list -> statement statement_list
+   2  statement_list -> statement statement_list
+   2  statement_list -> statement statement_list
+   2  statement_list -> statement statement_list
+   2  statement_list -> statement statement_list
+   2  statement_list -> statement statement_list
+   2  statement_list -> statement statement_list
+   1  program -> statement_list

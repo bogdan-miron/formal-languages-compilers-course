@@ -1,0 +1,15 @@
+program                       size | bison (lab 6, as it is)          | bison, stack limit raised        | rd, first version    | rd, fixed version
+statements in a row           9000 | accepted                         | accepted                         | accepted             | accepted
+statements in a row          12000 | memory exhausted (syntax error)  | accepted                         | accepted             | accepted
+statements in a row        1000000 | memory exhausted (syntax error)  | accepted                         | crash (signal 11)    | accepted
+'or' in a row                 9000 | memory exhausted (syntax error)  | accepted                         | accepted             | accepted
+'or' in a row                12000 | memory exhausted (syntax error)  | accepted                         | accepted             | accepted
+'or' in a row              1000000 | memory exhausted (syntax error)  | accepted                         | crash (signal 11)    | accepted
+nested if                     1000 | accepted                         | accepted                         | accepted             | accepted
+nested if                     5000 | memory exhausted (syntax error)  | accepted                         | accepted             | accepted
+nested if                     9000 | memory exhausted (syntax error)  | accepted                         | accepted             | accepted
+nested if                    20000 | memory exhausted (syntax error)  | accepted                         | accepted             | too deep (syntax error)
+nested parentheses            1000 | accepted                         | accepted                         | accepted             | accepted
+nested parentheses            9000 | accepted                         | accepted                         | accepted             | accepted
+nested parentheses           20000 | memory exhausted (syntax error)  | accepted                         | accepted             | too deep (syntax error)
+nested parentheses          100000 | memory exhausted (syntax error)  | accepted                         | crash (signal 11)    | too deep (syntax error)

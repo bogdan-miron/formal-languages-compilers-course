@@ -1,0 +1,18 @@
+lines of code (code lines = without blank lines and comment lines)
+lab 6: miniwall.y                                  317 lines    257 code lines
+lab 6: miniwall.tab.c                             2487 lines   1812 code lines
+lab 6: main.c                                      288 lines    242 code lines
+lab 6: parser.h                                     16 lines      8 code lines
+rdparser_v1.c (first generated version)    704 lines    611 code lines
+rdparser.c (fixed version)    749 lines    641 code lines
+
+sizes of the C files in bytes
+ 10905 lab 6: miniwall.y
+ 86415 lab 6: miniwall.tab.c
+ 19355 rdparser.c
+116675 total
+
+binaries built with -O2 (size command): text+data+bss in bytes
+   text	   data	    bss	    dec	    hex	filename
+  44287	   1764	  45128	  91179	  1642b	bison program (lab 6)
+  15250	   1208	   4296	  20754	   5112	rdparser

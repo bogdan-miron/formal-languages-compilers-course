@@ -1,0 +1,8 @@
+string of productions, in the order the parser used them:
+(read from the end to the start it is the rightmost derivation)
+
+3 1 
+
+2 productions:
+   3  statement_list -> epsilon
+   1  program -> statement_list

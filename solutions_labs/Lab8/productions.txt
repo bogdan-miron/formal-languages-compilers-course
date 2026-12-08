@@ -1,0 +1,100 @@
+1  program -> statement_list
+2  statement_list -> statement statement_list
+3  statement_list -> epsilon
+4  statement -> rule_stmt
+5  statement -> assign_stmt
+6  statement -> if_stmt
+7  statement -> for_stmt
+8  statement -> input_stmt
+9  statement -> print_stmt
+10  rule_stmt -> "rule" identifier "=" action protocol_spec "from" addr_spec "to" addr_spec port_opt
+11  action -> "allow"
+12  action -> "deny"
+13  protocol_spec -> "tcp"
+14  protocol_spec -> "udp"
+15  protocol_spec -> "icmp"
+16  protocol_spec -> "any"
+17  addr_spec -> address
+18  addr_spec -> identifier
+19  addr_spec -> "any"
+20  port_opt -> "port" port_value port_range_opt
+21  port_opt -> epsilon
+22  port_value -> number
+23  port_value -> identifier
+24  port_range_opt -> ".." port_value
+25  port_range_opt -> epsilon
+26  assign_stmt -> identifier "=" expression
+27  if_stmt -> "if" expression "then" statement_list else_part "end"
+28  else_part -> "else" statement_list
+29  else_part -> epsilon
+30  for_stmt -> "for" identifier "in" expression range_opt "do" statement_list "end"
+31  range_opt -> ".." expression
+32  range_opt -> epsilon
+33  input_stmt -> "input" identifier
+34  print_stmt -> "print" expression print_tail
+35  print_tail -> "," expression print_tail
+36  print_tail -> epsilon
+37  expression -> or_expr
+38  or_expr -> and_expr or_tail
+39  or_tail -> "or" and_expr or_tail
+40  or_tail -> epsilon
+41  and_expr -> not_expr and_tail
+42  and_tail -> "and" not_expr and_tail
+43  and_tail -> epsilon
+44  not_expr -> "not" not_expr
+45  not_expr -> comparison
+46  comparison -> arith_expr comparison_tail
+47  comparison_tail -> comp_op arith_expr
+48  comparison_tail -> epsilon
+49  comp_op -> "=="
+50  comp_op -> "!="
+51  comp_op -> "<"
+52  comp_op -> ">"
+53  comp_op -> "<="
+54  comp_op -> ">="
+55  comp_op -> "within"
+56  arith_expr -> term arith_tail
+57  arith_tail -> add_op term arith_tail
+58  arith_tail -> epsilon
+59  add_op -> "+"
+60  add_op -> "-"
+61  term -> factor term_tail
+62  term_tail -> mul_op factor term_tail
+63  term_tail -> epsilon
+64  mul_op -> "*"
+65  mul_op -> "/"
+66  mul_op -> "%"
+67  factor -> primary postfix_tail
+68  postfix_tail -> "." field_name postfix_tail
+69  postfix_tail -> "[" expression "]" postfix_tail
+70  postfix_tail -> epsilon
+71  field_name -> "src"
+72  field_name -> "dst"
+73  field_name -> "proto"
+74  field_name -> "port"
+75  primary -> number
+76  primary -> string
+77  primary -> address
+78  primary -> protocol_name
+79  primary -> verdict
+80  primary -> identifier call_opt
+81  primary -> "(" expression ")"
+82  primary -> list_literal
+83  primary -> packet_literal
+84  call_opt -> "(" argument_list ")"
+85  call_opt -> epsilon
+86  argument_list -> expression argument_tail
+87  argument_list -> epsilon
+88  argument_tail -> "," expression argument_tail
+89  argument_tail -> epsilon
+90  protocol_name -> "tcp"
+91  protocol_name -> "udp"
+92  protocol_name -> "icmp"
+93  verdict -> "allow"
+94  verdict -> "deny"
+95  list_literal -> "[" element_list "]"
+96  element_list -> expression element_tail
+97  element_list -> epsilon
+98  element_tail -> "," expression element_tail
+99  element_tail -> epsilon
+100  packet_literal -> "packet" "{" "src" ":" expression "," "dst" ":" expression "," "proto" ":" expression "," "port" ":" expression "}"

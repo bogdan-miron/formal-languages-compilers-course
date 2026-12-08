@@ -1,0 +1,5 @@
+median of 10 runs, in seconds
+bison step (miniwall.y to miniwall.tab.c): 0.070
+     miniwall.tab.c alone       rdparser.c alone       bison program (6 files)        rdparser program (1 file)
+-O0  0.035                      0.053                  0.231                          0.064
+-O2  0.116                      0.168                  0.711                          0.172
