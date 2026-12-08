@@ -1,0 +1,8 @@
+string of productions, in the order they were used (it is a leftmost derivation):
+
+1 1 2 
+
+3 productions:
+   1  S -> a S b
+   1  S -> a S b
+   2  S -> c

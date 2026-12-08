@@ -1,0 +1,62 @@
+parse tree as a table. sibling is the next node with the same father, 0 if there is none
+
+ index  symbol                      father  sibling  lexeme
+     1  E                                0        0
+     2  T                                1        3
+     3  Ep                               1        0
+     4  F                                2        5
+     5  Tp                               2        0
+     6  (                                4        7
+     7  E                                4        8
+     8  )                                4        0
+     9  T                                7       10
+    10  Ep                               7        0
+    11  F                                9       12
+    12  Tp                               9        0
+    13  id                              11        0
+    14  epsilon                         12        0
+    15  +                               10       16
+    16  T                               10       17
+    17  Ep                              10        0
+    18  F                               16       19
+    19  Tp                              16        0
+    20  id                              18        0
+    21  epsilon                         19        0
+    22  epsilon                         17        0
+    23  *                                5       24
+    24  F                                5       25
+    25  Tp                               5        0
+    26  id                              24        0
+    27  epsilon                         25        0
+    28  epsilon                          3        0
+
+the same tree, one node on each line:
+
+E
+  T
+    F
+      (
+      E
+        T
+          F
+            id
+          Tp
+            epsilon
+        Ep
+          +
+          T
+            F
+              id
+            Tp
+              epsilon
+          Ep
+            epsilon
+      )
+    Tp
+      *
+      F
+        id
+      Tp
+        epsilon
+  Ep
+    epsilon

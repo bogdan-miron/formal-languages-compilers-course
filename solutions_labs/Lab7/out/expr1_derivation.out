@@ -1,0 +1,14 @@
+derivation: the number is the production used in that step
+
+      E
+   1 => T Ep
+   4 => F Tp Ep
+   8 => id Tp Ep
+   6 => id Ep
+   2 => id + T Ep
+   4 => id + F Tp Ep
+   8 => id + id Tp Ep
+   5 => id + id * F Tp Ep
+   8 => id + id * id Tp Ep
+   6 => id + id * id Ep
+   3 => id + id * id

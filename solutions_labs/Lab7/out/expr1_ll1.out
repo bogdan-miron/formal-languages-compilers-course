@@ -1,0 +1,38 @@
+productions, numbered in the order of the grammar file:
+   1  E -> T Ep
+   2  Ep -> + T Ep
+   3  Ep -> epsilon
+   4  T -> F Tp
+   5  Tp -> * F Tp
+   6  Tp -> epsilon
+   7  F -> ( E )
+   8  F -> id
+
+FIRST and FOLLOW of the nonterminals:
+E
+  FIRST(E) = { (, id }
+  FOLLOW(E) = { ), $ }
+T
+  FIRST(T) = { (, id }
+  FOLLOW(T) = { +, ), $ }
+Ep  (can be empty)
+  FIRST(Ep) = { + }
+  FOLLOW(Ep) = { ), $ }
+F
+  FIRST(F) = { (, id }
+  FOLLOW(F) = { +, *, ), $ }
+Tp  (can be empty)
+  FIRST(Tp) = { * }
+  FOLLOW(Tp) = { +, ), $ }
+
+the LL(1) table: each production and the next terminals for which it is chosen:
+   1  E -> T Ep   on { (, id }
+   2  Ep -> + T Ep   on { + }
+   3  Ep -> epsilon   on { ), $ }
+   4  T -> F Tp   on { (, id }
+   5  Tp -> * F Tp   on { * }
+   6  Tp -> epsilon   on { +, ), $ }
+   7  F -> ( E )   on { ( }
+   8  F -> id   on { id }
+
+no conflicts, the grammar is LL(1)

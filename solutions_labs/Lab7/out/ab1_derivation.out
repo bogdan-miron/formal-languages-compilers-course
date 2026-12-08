@@ -1,0 +1,6 @@
+derivation: the number is the production used in that step
+
+      S
+   1 => a S b
+   1 => a a S b b
+   2 => a a c b b

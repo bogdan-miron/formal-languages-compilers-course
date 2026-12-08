@@ -1,0 +1,20 @@
+productions, numbered in the order of the grammar file:
+   1  E -> E + T
+   2  E -> T
+   3  T -> id
+
+FIRST and FOLLOW of the nonterminals:
+E
+  FIRST(E) = { id }
+  FOLLOW(E) = { +, $ }
+T
+  FIRST(T) = { id }
+  FOLLOW(T) = { +, $ }
+
+the LL(1) table: each production and the next terminals for which it is chosen:
+   1  E -> E + T   on { id }
+   2  E -> T   on { }
+   3  T -> id   on { id }
+
+1 conflicts, the grammar is not LL(1):
+  E, on id: productions 1 and 2

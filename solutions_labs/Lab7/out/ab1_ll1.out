@@ -1,0 +1,14 @@
+productions, numbered in the order of the grammar file:
+   1  S -> a S b
+   2  S -> c
+
+FIRST and FOLLOW of the nonterminals:
+S
+  FIRST(S) = { a, c }
+  FOLLOW(S) = { b, $ }
+
+the LL(1) table: each production and the next terminals for which it is chosen:
+   1  S -> a S b   on { a }
+   2  S -> c   on { c }
+
+no conflicts, the grammar is LL(1)

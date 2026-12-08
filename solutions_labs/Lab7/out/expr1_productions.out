@@ -1,0 +1,16 @@
+string of productions, in the order they were used (it is a leftmost derivation):
+
+1 4 8 6 2 4 8 5 8 6 3 
+
+11 productions:
+   1  E -> T Ep
+   4  T -> F Tp
+   8  F -> id
+   6  Tp -> epsilon
+   2  Ep -> + T Ep
+   4  T -> F Tp
+   8  F -> id
+   5  Tp -> * F Tp
+   8  F -> id
+   6  Tp -> epsilon
+   3  Ep -> epsilon
