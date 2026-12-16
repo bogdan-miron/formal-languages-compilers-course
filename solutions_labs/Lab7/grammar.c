@@ -34,9 +34,6 @@ static int split(char *line, char *words[], int max) {
     return n;
 }
 
-// a line is "A -> x y | z" and a line that starts with | goes on with the rules of the line before.
-// epsilon (alone) is the empty right side. the first left side is the start symbol.
-// a symbol is a nonterminal if it is on a left side somewhere, otherwise it is a terminal
 void grammar_load(Grammar *g, const char *path) {
     FILE *f = fopen(path, "r");
     if (!f) {
@@ -69,7 +66,6 @@ void grammar_load(Grammar *g, const char *path) {
             i = 2;
         }
 
-        // the alternatives of this line
         while (i <= n) {
             if (g->nprods == MAX_PRODUCTIONS) fail(path, line_no, "too many productions");
             Production *p = &g->prods[++g->nprods];
@@ -85,7 +81,7 @@ void grammar_load(Grammar *g, const char *path) {
             }
             if (p->length == 0 && !epsilon) fail(path, line_no, "empty alternative, write epsilon");
             if (p->length > 0 && epsilon) fail(path, line_no, "epsilon must be alone");
-            i++;    // skip the |
+            i++;
         }
     }
     fclose(f);

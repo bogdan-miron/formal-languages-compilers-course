@@ -1,0 +1,345 @@
+productions, numbered in the order of the grammar file:
+   1  program -> statement_list
+   2  statement_list -> statement statement_list
+   3  statement_list -> epsilon
+   4  statement -> rule_stmt
+   5  statement -> assign_stmt
+   6  statement -> if_stmt
+   7  statement -> for_stmt
+   8  statement -> input_stmt
+   9  statement -> print_stmt
+  10  rule_stmt -> rule identifier = action protocol_spec from addr_spec to addr_spec port_opt
+  11  action -> allow
+  12  action -> deny
+  13  protocol_spec -> tcp
+  14  protocol_spec -> udp
+  15  protocol_spec -> icmp
+  16  protocol_spec -> any
+  17  addr_spec -> address
+  18  addr_spec -> identifier
+  19  addr_spec -> any
+  20  port_opt -> port port_value port_range_opt
+  21  port_opt -> epsilon
+  22  port_value -> number
+  23  port_value -> identifier
+  24  port_range_opt -> .. port_value
+  25  port_range_opt -> epsilon
+  26  assign_stmt -> identifier = expression
+  27  if_stmt -> if expression then statement_list else_part end
+  28  else_part -> else statement_list
+  29  else_part -> epsilon
+  30  for_stmt -> for identifier in expression range_opt do statement_list end
+  31  range_opt -> .. expression
+  32  range_opt -> epsilon
+  33  input_stmt -> input identifier
+  34  print_stmt -> print expression print_tail
+  35  print_tail -> , expression print_tail
+  36  print_tail -> epsilon
+  37  expression -> or_expr
+  38  or_expr -> and_expr or_tail
+  39  or_tail -> or and_expr or_tail
+  40  or_tail -> epsilon
+  41  and_expr -> not_expr and_tail
+  42  and_tail -> and not_expr and_tail
+  43  and_tail -> epsilon
+  44  not_expr -> not not_expr
+  45  not_expr -> comparison
+  46  comparison -> arith_expr comparison_tail
+  47  comparison_tail -> comp_op arith_expr
+  48  comparison_tail -> epsilon
+  49  comp_op -> ==
+  50  comp_op -> !=
+  51  comp_op -> <
+  52  comp_op -> >
+  53  comp_op -> <=
+  54  comp_op -> >=
+  55  comp_op -> within
+  56  arith_expr -> term arith_tail
+  57  arith_tail -> add_op term arith_tail
+  58  arith_tail -> epsilon
+  59  add_op -> +
+  60  add_op -> -
+  61  term -> factor term_tail
+  62  term_tail -> mul_op factor term_tail
+  63  term_tail -> epsilon
+  64  mul_op -> *
+  65  mul_op -> /
+  66  mul_op -> %
+  67  factor -> primary postfix_tail
+  68  postfix_tail -> . field_name postfix_tail
+  69  postfix_tail -> [ expression ] postfix_tail
+  70  postfix_tail -> epsilon
+  71  field_name -> src
+  72  field_name -> dst
+  73  field_name -> proto
+  74  field_name -> port
+  75  primary -> number
+  76  primary -> string
+  77  primary -> address
+  78  primary -> protocol_name
+  79  primary -> verdict
+  80  primary -> identifier call_opt
+  81  primary -> ( expression )
+  82  primary -> list_literal
+  83  primary -> packet_literal
+  84  call_opt -> ( argument_list )
+  85  call_opt -> epsilon
+  86  argument_list -> expression argument_tail
+  87  argument_list -> epsilon
+  88  argument_tail -> , expression argument_tail
+  89  argument_tail -> epsilon
+  90  protocol_name -> tcp
+  91  protocol_name -> udp
+  92  protocol_name -> icmp
+  93  verdict -> allow
+  94  verdict -> deny
+  95  list_literal -> [ element_list ]
+  96  element_list -> expression element_tail
+  97  element_list -> epsilon
+  98  element_tail -> , expression element_tail
+  99  element_tail -> epsilon
+ 100  packet_literal -> packet { src : expression , dst : expression , proto : expression , port : expression }
+
+FIRST and FOLLOW of the nonterminals:
+program  (can be empty)
+  FIRST(program) = { rule, identifier, if, for, input, print }
+  FOLLOW(program) = { $ }
+statement_list  (can be empty)
+  FIRST(statement_list) = { rule, identifier, if, for, input, print }
+  FOLLOW(statement_list) = { end, else, $ }
+statement
+  FIRST(statement) = { rule, identifier, if, for, input, print }
+  FOLLOW(statement) = { rule, identifier, if, end, else, for, input, print, $ }
+rule_stmt
+  FIRST(rule_stmt) = { rule }
+  FOLLOW(rule_stmt) = { rule, identifier, if, end, else, for, input, print, $ }
+assign_stmt
+  FIRST(assign_stmt) = { identifier }
+  FOLLOW(assign_stmt) = { rule, identifier, if, end, else, for, input, print, $ }
+if_stmt
+  FIRST(if_stmt) = { if }
+  FOLLOW(if_stmt) = { rule, identifier, if, end, else, for, input, print, $ }
+for_stmt
+  FIRST(for_stmt) = { for }
+  FOLLOW(for_stmt) = { rule, identifier, if, end, else, for, input, print, $ }
+input_stmt
+  FIRST(input_stmt) = { input }
+  FOLLOW(input_stmt) = { rule, identifier, if, end, else, for, input, print, $ }
+print_stmt
+  FIRST(print_stmt) = { print }
+  FOLLOW(print_stmt) = { rule, identifier, if, end, else, for, input, print, $ }
+action
+  FIRST(action) = { allow, deny }
+  FOLLOW(action) = { tcp, udp, icmp, any }
+protocol_spec
+  FIRST(protocol_spec) = { tcp, udp, icmp, any }
+  FOLLOW(protocol_spec) = { from }
+addr_spec
+  FIRST(addr_spec) = { identifier, any, address }
+  FOLLOW(addr_spec) = { rule, identifier, to, port, if, end, else, for, input, print, $ }
+port_opt  (can be empty)
+  FIRST(port_opt) = { port }
+  FOLLOW(port_opt) = { rule, identifier, if, end, else, for, input, print, $ }
+port_value
+  FIRST(port_value) = { identifier, number }
+  FOLLOW(port_value) = { rule, identifier, .., if, end, else, for, input, print, $ }
+port_range_opt  (can be empty)
+  FIRST(port_range_opt) = { .. }
+  FOLLOW(port_range_opt) = { rule, identifier, if, end, else, for, input, print, $ }
+expression
+  FIRST(expression) = { identifier, allow, deny, tcp, udp, icmp, address, number, not, [, string, (, packet }
+  FOLLOW(expression) = { rule, identifier, .., if, then, end, else, for, do, input, print, ,, ], ), }, $ }
+else_part  (can be empty)
+  FIRST(else_part) = { else }
+  FOLLOW(else_part) = { end }
+range_opt  (can be empty)
+  FIRST(range_opt) = { .. }
+  FOLLOW(range_opt) = { do }
+print_tail  (can be empty)
+  FIRST(print_tail) = { , }
+  FOLLOW(print_tail) = { rule, identifier, if, end, else, for, input, print, $ }
+or_expr
+  FIRST(or_expr) = { identifier, allow, deny, tcp, udp, icmp, address, number, not, [, string, (, packet }
+  FOLLOW(or_expr) = { rule, identifier, .., if, then, end, else, for, do, input, print, ,, ], ), }, $ }
+and_expr
+  FIRST(and_expr) = { identifier, allow, deny, tcp, udp, icmp, address, number, not, [, string, (, packet }
+  FOLLOW(and_expr) = { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, ], ), }, $ }
+or_tail  (can be empty)
+  FIRST(or_tail) = { or }
+  FOLLOW(or_tail) = { rule, identifier, .., if, then, end, else, for, do, input, print, ,, ], ), }, $ }
+not_expr
+  FIRST(not_expr) = { identifier, allow, deny, tcp, udp, icmp, address, number, not, [, string, (, packet }
+  FOLLOW(not_expr) = { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, and, ], ), }, $ }
+and_tail  (can be empty)
+  FIRST(and_tail) = { and }
+  FOLLOW(and_tail) = { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, ], ), }, $ }
+comparison
+  FIRST(comparison) = { identifier, allow, deny, tcp, udp, icmp, address, number, [, string, (, packet }
+  FOLLOW(comparison) = { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, and, ], ), }, $ }
+arith_expr
+  FIRST(arith_expr) = { identifier, allow, deny, tcp, udp, icmp, address, number, [, string, (, packet }
+  FOLLOW(arith_expr) = { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, and, ==, !=, <, >, <=, >=, within, ], ), }, $ }
+comparison_tail  (can be empty)
+  FIRST(comparison_tail) = { ==, !=, <, >, <=, >=, within }
+  FOLLOW(comparison_tail) = { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, and, ], ), }, $ }
+comp_op
+  FIRST(comp_op) = { ==, !=, <, >, <=, >=, within }
+  FOLLOW(comp_op) = { identifier, allow, deny, tcp, udp, icmp, address, number, [, string, (, packet }
+term
+  FIRST(term) = { identifier, allow, deny, tcp, udp, icmp, address, number, [, string, (, packet }
+  FOLLOW(term) = { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, and, ==, !=, <, >, <=, >=, within, +, -, ], ), }, $ }
+arith_tail  (can be empty)
+  FIRST(arith_tail) = { +, - }
+  FOLLOW(arith_tail) = { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, and, ==, !=, <, >, <=, >=, within, ], ), }, $ }
+add_op
+  FIRST(add_op) = { +, - }
+  FOLLOW(add_op) = { identifier, allow, deny, tcp, udp, icmp, address, number, [, string, (, packet }
+factor
+  FIRST(factor) = { identifier, allow, deny, tcp, udp, icmp, address, number, [, string, (, packet }
+  FOLLOW(factor) = { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, and, ==, !=, <, >, <=, >=, within, +, -, *, /, %, ], ), }, $ }
+term_tail  (can be empty)
+  FIRST(term_tail) = { *, /, % }
+  FOLLOW(term_tail) = { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, and, ==, !=, <, >, <=, >=, within, +, -, ], ), }, $ }
+mul_op
+  FIRST(mul_op) = { *, /, % }
+  FOLLOW(mul_op) = { identifier, allow, deny, tcp, udp, icmp, address, number, [, string, (, packet }
+primary
+  FIRST(primary) = { identifier, allow, deny, tcp, udp, icmp, address, number, [, string, (, packet }
+  FOLLOW(primary) = { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, and, ==, !=, <, >, <=, >=, within, +, -, *, /, %, ., [, ], ), }, $ }
+postfix_tail  (can be empty)
+  FIRST(postfix_tail) = { ., [ }
+  FOLLOW(postfix_tail) = { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, and, ==, !=, <, >, <=, >=, within, +, -, *, /, %, ], ), }, $ }
+field_name
+  FIRST(field_name) = { port, src, dst, proto }
+  FOLLOW(field_name) = { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, and, ==, !=, <, >, <=, >=, within, +, -, *, /, %, ., [, ], ), }, $ }
+protocol_name
+  FIRST(protocol_name) = { tcp, udp, icmp }
+  FOLLOW(protocol_name) = { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, and, ==, !=, <, >, <=, >=, within, +, -, *, /, %, ., [, ], ), }, $ }
+verdict
+  FIRST(verdict) = { allow, deny }
+  FOLLOW(verdict) = { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, and, ==, !=, <, >, <=, >=, within, +, -, *, /, %, ., [, ], ), }, $ }
+call_opt  (can be empty)
+  FIRST(call_opt) = { ( }
+  FOLLOW(call_opt) = { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, and, ==, !=, <, >, <=, >=, within, +, -, *, /, %, ., [, ], ), }, $ }
+list_literal
+  FIRST(list_literal) = { [ }
+  FOLLOW(list_literal) = { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, and, ==, !=, <, >, <=, >=, within, +, -, *, /, %, ., [, ], ), }, $ }
+packet_literal
+  FIRST(packet_literal) = { packet }
+  FOLLOW(packet_literal) = { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, and, ==, !=, <, >, <=, >=, within, +, -, *, /, %, ., [, ], ), }, $ }
+argument_list  (can be empty)
+  FIRST(argument_list) = { identifier, allow, deny, tcp, udp, icmp, address, number, not, [, string, (, packet }
+  FOLLOW(argument_list) = { ) }
+argument_tail  (can be empty)
+  FIRST(argument_tail) = { , }
+  FOLLOW(argument_tail) = { ) }
+element_list  (can be empty)
+  FIRST(element_list) = { identifier, allow, deny, tcp, udp, icmp, address, number, not, [, string, (, packet }
+  FOLLOW(element_list) = { ] }
+element_tail  (can be empty)
+  FIRST(element_tail) = { , }
+  FOLLOW(element_tail) = { ] }
+
+the LL(1) table: each production and the next terminals for which it is chosen:
+   1  program -> statement_list   on { rule, identifier, if, for, input, print, $ }
+   2  statement_list -> statement statement_list   on { rule, identifier, if, for, input, print }
+   3  statement_list -> epsilon   on { end, else, $ }
+   4  statement -> rule_stmt   on { rule }
+   5  statement -> assign_stmt   on { identifier }
+   6  statement -> if_stmt   on { if }
+   7  statement -> for_stmt   on { for }
+   8  statement -> input_stmt   on { input }
+   9  statement -> print_stmt   on { print }
+  10  rule_stmt -> rule identifier = action protocol_spec from addr_spec to addr_spec port_opt   on { rule }
+  11  action -> allow   on { allow }
+  12  action -> deny   on { deny }
+  13  protocol_spec -> tcp   on { tcp }
+  14  protocol_spec -> udp   on { udp }
+  15  protocol_spec -> icmp   on { icmp }
+  16  protocol_spec -> any   on { any }
+  17  addr_spec -> address   on { address }
+  18  addr_spec -> identifier   on { identifier }
+  19  addr_spec -> any   on { any }
+  20  port_opt -> port port_value port_range_opt   on { port }
+  21  port_opt -> epsilon   on { rule, identifier, if, end, else, for, input, print, $ }
+  22  port_value -> number   on { number }
+  23  port_value -> identifier   on { identifier }
+  24  port_range_opt -> .. port_value   on { .. }
+  25  port_range_opt -> epsilon   on { rule, identifier, if, end, else, for, input, print, $ }
+  26  assign_stmt -> identifier = expression   on { identifier }
+  27  if_stmt -> if expression then statement_list else_part end   on { if }
+  28  else_part -> else statement_list   on { else }
+  29  else_part -> epsilon   on { end }
+  30  for_stmt -> for identifier in expression range_opt do statement_list end   on { for }
+  31  range_opt -> .. expression   on { .. }
+  32  range_opt -> epsilon   on { do }
+  33  input_stmt -> input identifier   on { input }
+  34  print_stmt -> print expression print_tail   on { print }
+  35  print_tail -> , expression print_tail   on { , }
+  36  print_tail -> epsilon   on { rule, identifier, if, end, else, for, input, print, $ }
+  37  expression -> or_expr   on { identifier, allow, deny, tcp, udp, icmp, address, number, not, [, string, (, packet }
+  38  or_expr -> and_expr or_tail   on { identifier, allow, deny, tcp, udp, icmp, address, number, not, [, string, (, packet }
+  39  or_tail -> or and_expr or_tail   on { or }
+  40  or_tail -> epsilon   on { rule, identifier, .., if, then, end, else, for, do, input, print, ,, ], ), }, $ }
+  41  and_expr -> not_expr and_tail   on { identifier, allow, deny, tcp, udp, icmp, address, number, not, [, string, (, packet }
+  42  and_tail -> and not_expr and_tail   on { and }
+  43  and_tail -> epsilon   on { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, ], ), }, $ }
+  44  not_expr -> not not_expr   on { not }
+  45  not_expr -> comparison   on { identifier, allow, deny, tcp, udp, icmp, address, number, [, string, (, packet }
+  46  comparison -> arith_expr comparison_tail   on { identifier, allow, deny, tcp, udp, icmp, address, number, [, string, (, packet }
+  47  comparison_tail -> comp_op arith_expr   on { ==, !=, <, >, <=, >=, within }
+  48  comparison_tail -> epsilon   on { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, and, ], ), }, $ }
+  49  comp_op -> ==   on { == }
+  50  comp_op -> !=   on { != }
+  51  comp_op -> <   on { < }
+  52  comp_op -> >   on { > }
+  53  comp_op -> <=   on { <= }
+  54  comp_op -> >=   on { >= }
+  55  comp_op -> within   on { within }
+  56  arith_expr -> term arith_tail   on { identifier, allow, deny, tcp, udp, icmp, address, number, [, string, (, packet }
+  57  arith_tail -> add_op term arith_tail   on { +, - }
+  58  arith_tail -> epsilon   on { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, and, ==, !=, <, >, <=, >=, within, ], ), }, $ }
+  59  add_op -> +   on { + }
+  60  add_op -> -   on { - }
+  61  term -> factor term_tail   on { identifier, allow, deny, tcp, udp, icmp, address, number, [, string, (, packet }
+  62  term_tail -> mul_op factor term_tail   on { *, /, % }
+  63  term_tail -> epsilon   on { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, and, ==, !=, <, >, <=, >=, within, +, -, ], ), }, $ }
+  64  mul_op -> *   on { * }
+  65  mul_op -> /   on { / }
+  66  mul_op -> %   on { % }
+  67  factor -> primary postfix_tail   on { identifier, allow, deny, tcp, udp, icmp, address, number, [, string, (, packet }
+  68  postfix_tail -> . field_name postfix_tail   on { . }
+  69  postfix_tail -> [ expression ] postfix_tail   on { [ }
+  70  postfix_tail -> epsilon   on { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, and, ==, !=, <, >, <=, >=, within, +, -, *, /, %, ], ), }, $ }
+  71  field_name -> src   on { src }
+  72  field_name -> dst   on { dst }
+  73  field_name -> proto   on { proto }
+  74  field_name -> port   on { port }
+  75  primary -> number   on { number }
+  76  primary -> string   on { string }
+  77  primary -> address   on { address }
+  78  primary -> protocol_name   on { tcp, udp, icmp }
+  79  primary -> verdict   on { allow, deny }
+  80  primary -> identifier call_opt   on { identifier }
+  81  primary -> ( expression )   on { ( }
+  82  primary -> list_literal   on { [ }
+  83  primary -> packet_literal   on { packet }
+  84  call_opt -> ( argument_list )   on { ( }
+  85  call_opt -> epsilon   on { rule, identifier, .., if, then, end, else, for, do, input, print, ,, or, and, ==, !=, <, >, <=, >=, within, +, -, *, /, %, ., [, ], ), }, $ }
+  86  argument_list -> expression argument_tail   on { identifier, allow, deny, tcp, udp, icmp, address, number, not, [, string, (, packet }
+  87  argument_list -> epsilon   on { ) }
+  88  argument_tail -> , expression argument_tail   on { , }
+  89  argument_tail -> epsilon   on { ) }
+  90  protocol_name -> tcp   on { tcp }
+  91  protocol_name -> udp   on { udp }
+  92  protocol_name -> icmp   on { icmp }
+  93  verdict -> allow   on { allow }
+  94  verdict -> deny   on { deny }
+  95  list_literal -> [ element_list ]   on { [ }
+  96  element_list -> expression element_tail   on { identifier, allow, deny, tcp, udp, icmp, address, number, not, [, string, (, packet }
+  97  element_list -> epsilon   on { ] }
+  98  element_tail -> , expression element_tail   on { , }
+  99  element_tail -> epsilon   on { ] }
+ 100  packet_literal -> packet { src : expression , dst : expression , proto : expression , port : expression }   on { packet }
+
+no conflicts, the grammar is LL(1)
