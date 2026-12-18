@@ -1,0 +1,1060 @@
+parse tree as a table. sibling is the next node with the same father, 0 if there is none
+
+ index  symbol                      father  sibling  lexeme
+     1  program                          0        0
+     2  statement_list                   1        0
+     3  statement                        2        4
+     4  statement_list                   2        0
+     5  assign_stmt                      3        0
+     6  identifier                       5        7  office
+     7  =                                5        8
+     8  expression                       5        0
+     9  or_expr                          8        0
+    10  and_expr                         9       11
+    11  or_tail                          9        0
+    12  not_expr                        10       13
+    13  and_tail                        10        0
+    14  comparison                      12        0
+    15  arith_expr                      14       16
+    16  comparison_tail                 14        0
+    17  term                            15       18
+    18  arith_tail                      15        0
+    19  factor                          17       20
+    20  term_tail                       17        0
+    21  primary                         19       22
+    22  postfix_tail                    19        0
+    23  address                         21        0  10.0.0.0/24
+    24  epsilon                         22        0
+    25  epsilon                         20        0
+    26  epsilon                         18        0
+    27  epsilon                         16        0
+    28  epsilon                         13        0
+    29  epsilon                         11        0
+    30  statement                        4       31
+    31  statement_list                   4        0
+    32  assign_stmt                     30        0
+    33  identifier                      32       34  web
+    34  =                               32       35
+    35  expression                      32        0
+    36  or_expr                         35        0
+    37  and_expr                        36       38
+    38  or_tail                         36        0
+    39  not_expr                        37       40
+    40  and_tail                        37        0
+    41  comparison                      39        0
+    42  arith_expr                      41       43
+    43  comparison_tail                 41        0
+    44  term                            42       45
+    45  arith_tail                      42        0
+    46  factor                          44       47
+    47  term_tail                       44        0
+    48  primary                         46       49
+    49  postfix_tail                    46        0
+    50  address                         48        0  192.168.1.10
+    51  epsilon                         49        0
+    52  epsilon                         47        0
+    53  epsilon                         45        0
+    54  epsilon                         43        0
+    55  epsilon                         40        0
+    56  epsilon                         38        0
+    57  statement                       31       58
+    58  statement_list                  31        0
+    59  rule_stmt                       57        0
+    60  rule                            59       61
+    61  identifier                      59       62  ssh_office
+    62  =                               59       63
+    63  action                          59       64
+    64  protocol_spec                   59       65
+    65  from                            59       66
+    66  addr_spec                       59       67
+    67  to                              59       68
+    68  addr_spec                       59       69
+    69  port_opt                        59        0
+    70  allow                           63        0
+    71  tcp                             64        0
+    72  identifier                      66        0  office
+    73  any                             68        0
+    74  port                            69       75
+    75  port_value                      69       76
+    76  port_range_opt                  69        0
+    77  number                          75        0  22
+    78  epsilon                         76        0
+    79  statement                       58       80
+    80  statement_list                  58        0
+    81  rule_stmt                       79        0
+    82  rule                            81       83
+    83  identifier                      81       84  web_https
+    84  =                               81       85
+    85  action                          81       86
+    86  protocol_spec                   81       87
+    87  from                            81       88
+    88  addr_spec                       81       89
+    89  to                              81       90
+    90  addr_spec                       81       91
+    91  port_opt                        81        0
+    92  allow                           85        0
+    93  tcp                             86        0
+    94  any                             88        0
+    95  identifier                      90        0  web
+    96  port                            91       97
+    97  port_value                      91       98
+    98  port_range_opt                  91        0
+    99  number                          97        0  443
+   100  epsilon                         98        0
+   101  statement                       80      102
+   102  statement_list                  80        0
+   103  rule_stmt                      101        0
+   104  rule                           103      105
+   105  identifier                     103      106  web_http
+   106  =                              103      107
+   107  action                         103      108
+   108  protocol_spec                  103      109
+   109  from                           103      110
+   110  addr_spec                      103      111
+   111  to                             103      112
+   112  addr_spec                      103      113
+   113  port_opt                       103        0
+   114  allow                          107        0
+   115  tcp                            108        0
+   116  any                            110        0
+   117  identifier                     112        0  web
+   118  port                           113      119
+   119  port_value                     113      120
+   120  port_range_opt                 113        0
+   121  number                         119        0  80
+   122  epsilon                        120        0
+   123  statement                      102      124
+   124  statement_list                 102        0
+   125  rule_stmt                      123        0
+   126  rule                           125      127
+   127  identifier                     125      128  block_rest
+   128  =                              125      129
+   129  action                         125      130
+   130  protocol_spec                  125      131
+   131  from                           125      132
+   132  addr_spec                      125      133
+   133  to                             125      134
+   134  addr_spec                      125      135
+   135  port_opt                       125        0
+   136  deny                           129        0
+   137  any                            130        0
+   138  any                            132        0
+   139  any                            134        0
+   140  epsilon                        135        0
+   141  statement                      124      142
+   142  statement_list                 124        0
+   143  print_stmt                     141        0
+   144  print                          143      145
+   145  expression                     143      146
+   146  print_tail                     143        0
+   147  or_expr                        145        0
+   148  and_expr                       147      149
+   149  or_tail                        147        0
+   150  not_expr                       148      151
+   151  and_tail                       148        0
+   152  comparison                     150        0
+   153  arith_expr                     152      154
+   154  comparison_tail                152        0
+   155  term                           153      156
+   156  arith_tail                     153        0
+   157  factor                         155      158
+   158  term_tail                      155        0
+   159  primary                        157      160
+   160  postfix_tail                   157        0
+   161  string                         159        0  "Type one packet in program syntax"
+   162  epsilon                        160        0
+   163  epsilon                        158        0
+   164  epsilon                        156        0
+   165  epsilon                        154        0
+   166  epsilon                        151        0
+   167  epsilon                        149        0
+   168  epsilon                        146        0
+   169  statement                      142      170
+   170  statement_list                 142        0
+   171  input_stmt                     169        0
+   172  input                          171      173
+   173  identifier                     171        0  p
+   174  statement                      170      175
+   175  statement_list                 170        0
+   176  if_stmt                        174        0
+   177  if                             176      178
+   178  expression                     176      179
+   179  then                           176      180
+   180  statement_list                 176      181
+   181  else_part                      176      182
+   182  end                            176        0
+   183  or_expr                        178        0
+   184  and_expr                       183      185
+   185  or_tail                        183        0
+   186  not_expr                       184      187
+   187  and_tail                       184        0
+   188  comparison                     186        0
+   189  arith_expr                     188      190
+   190  comparison_tail                188        0
+   191  term                           189      192
+   192  arith_tail                     189        0
+   193  factor                         191      194
+   194  term_tail                      191        0
+   195  primary                        193      196
+   196  postfix_tail                   193        0
+   197  identifier                     195      198  evaluate
+   198  call_opt                       195        0
+   199  (                              198      200
+   200  argument_list                  198      201
+   201  )                              198        0
+   202  expression                     200      203
+   203  argument_tail                  200        0
+   204  or_expr                        202        0
+   205  and_expr                       204      206
+   206  or_tail                        204        0
+   207  not_expr                       205      208
+   208  and_tail                       205        0
+   209  comparison                     207        0
+   210  arith_expr                     209      211
+   211  comparison_tail                209        0
+   212  term                           210      213
+   213  arith_tail                     210        0
+   214  factor                         212      215
+   215  term_tail                      212        0
+   216  primary                        214      217
+   217  postfix_tail                   214        0
+   218  identifier                     216      219  p
+   219  call_opt                       216        0
+   220  epsilon                        219        0
+   221  epsilon                        217        0
+   222  epsilon                        215        0
+   223  epsilon                        213        0
+   224  epsilon                        211        0
+   225  epsilon                        208        0
+   226  epsilon                        206        0
+   227  epsilon                        203        0
+   228  epsilon                        196        0
+   229  epsilon                        194        0
+   230  epsilon                        192        0
+   231  comp_op                        190      232
+   232  arith_expr                     190        0
+   233  ==                             231        0
+   234  term                           232      235
+   235  arith_tail                     232        0
+   236  factor                         234      237
+   237  term_tail                      234        0
+   238  primary                        236      239
+   239  postfix_tail                   236        0
+   240  verdict                        238        0
+   241  allow                          240        0
+   242  epsilon                        239        0
+   243  epsilon                        237        0
+   244  epsilon                        235        0
+   245  epsilon                        187        0
+   246  epsilon                        185        0
+   247  statement                      180      248
+   248  statement_list                 180        0
+   249  print_stmt                     247        0
+   250  print                          249      251
+   251  expression                     249      252
+   252  print_tail                     249        0
+   253  or_expr                        251        0
+   254  and_expr                       253      255
+   255  or_tail                        253        0
+   256  not_expr                       254      257
+   257  and_tail                       254        0
+   258  comparison                     256        0
+   259  arith_expr                     258      260
+   260  comparison_tail                258        0
+   261  term                           259      262
+   262  arith_tail                     259        0
+   263  factor                         261      264
+   264  term_tail                      261        0
+   265  primary                        263      266
+   266  postfix_tail                   263        0
+   267  string                         265        0  "allowed by"
+   268  epsilon                        266        0
+   269  epsilon                        264        0
+   270  epsilon                        262        0
+   271  epsilon                        260        0
+   272  epsilon                        257        0
+   273  epsilon                        255        0
+   274  ,                              252      275
+   275  expression                     252      276
+   276  print_tail                     252        0
+   277  or_expr                        275        0
+   278  and_expr                       277      279
+   279  or_tail                        277        0
+   280  not_expr                       278      281
+   281  and_tail                       278        0
+   282  comparison                     280        0
+   283  arith_expr                     282      284
+   284  comparison_tail                282        0
+   285  term                           283      286
+   286  arith_tail                     283        0
+   287  factor                         285      288
+   288  term_tail                      285        0
+   289  primary                        287      290
+   290  postfix_tail                   287        0
+   291  identifier                     289      292  matched_rule
+   292  call_opt                       289        0
+   293  (                              292      294
+   294  argument_list                  292      295
+   295  )                              292        0
+   296  expression                     294      297
+   297  argument_tail                  294        0
+   298  or_expr                        296        0
+   299  and_expr                       298      300
+   300  or_tail                        298        0
+   301  not_expr                       299      302
+   302  and_tail                       299        0
+   303  comparison                     301        0
+   304  arith_expr                     303      305
+   305  comparison_tail                303        0
+   306  term                           304      307
+   307  arith_tail                     304        0
+   308  factor                         306      309
+   309  term_tail                      306        0
+   310  primary                        308      311
+   311  postfix_tail                   308        0
+   312  identifier                     310      313  p
+   313  call_opt                       310        0
+   314  epsilon                        313        0
+   315  epsilon                        311        0
+   316  epsilon                        309        0
+   317  epsilon                        307        0
+   318  epsilon                        305        0
+   319  epsilon                        302        0
+   320  epsilon                        300        0
+   321  epsilon                        297        0
+   322  epsilon                        290        0
+   323  epsilon                        288        0
+   324  epsilon                        286        0
+   325  epsilon                        284        0
+   326  epsilon                        281        0
+   327  epsilon                        279        0
+   328  epsilon                        276        0
+   329  epsilon                        248        0
+   330  else                           181      331
+   331  statement_list                 181        0
+   332  statement                      331      333
+   333  statement_list                 331        0
+   334  if_stmt                        332        0
+   335  if                             334      336
+   336  expression                     334      337
+   337  then                           334      338
+   338  statement_list                 334      339
+   339  else_part                      334      340
+   340  end                            334        0
+   341  or_expr                        336        0
+   342  and_expr                       341      343
+   343  or_tail                        341        0
+   344  not_expr                       342      345
+   345  and_tail                       342        0
+   346  comparison                     344        0
+   347  arith_expr                     346      348
+   348  comparison_tail                346        0
+   349  term                           347      350
+   350  arith_tail                     347        0
+   351  factor                         349      352
+   352  term_tail                      349        0
+   353  primary                        351      354
+   354  postfix_tail                   351        0
+   355  identifier                     353      356  p
+   356  call_opt                       353        0
+   357  epsilon                        356        0
+   358  .                              354      359
+   359  field_name                     354      360
+   360  postfix_tail                   354        0
+   361  src                            359        0
+   362  epsilon                        360        0
+   363  epsilon                        352        0
+   364  epsilon                        350        0
+   365  comp_op                        348      366
+   366  arith_expr                     348        0
+   367  within                         365        0
+   368  term                           366      369
+   369  arith_tail                     366        0
+   370  factor                         368      371
+   371  term_tail                      368        0
+   372  primary                        370      373
+   373  postfix_tail                   370        0
+   374  identifier                     372      375  office
+   375  call_opt                       372        0
+   376  epsilon                        375        0
+   377  epsilon                        373        0
+   378  epsilon                        371        0
+   379  epsilon                        369        0
+   380  epsilon                        345        0
+   381  epsilon                        343        0
+   382  statement                      338      383
+   383  statement_list                 338        0
+   384  print_stmt                     382        0
+   385  print                          384      386
+   386  expression                     384      387
+   387  print_tail                     384        0
+   388  or_expr                        386        0
+   389  and_expr                       388      390
+   390  or_tail                        388        0
+   391  not_expr                       389      392
+   392  and_tail                       389        0
+   393  comparison                     391        0
+   394  arith_expr                     393      395
+   395  comparison_tail                393        0
+   396  term                           394      397
+   397  arith_tail                     394        0
+   398  factor                         396      399
+   399  term_tail                      396        0
+   400  primary                        398      401
+   401  postfix_tail                   398        0
+   402  string                         400        0  "denied, internal source"
+   403  epsilon                        401        0
+   404  epsilon                        399        0
+   405  epsilon                        397        0
+   406  epsilon                        395        0
+   407  epsilon                        392        0
+   408  epsilon                        390        0
+   409  ,                              387      410
+   410  expression                     387      411
+   411  print_tail                     387        0
+   412  or_expr                        410        0
+   413  and_expr                       412      414
+   414  or_tail                        412        0
+   415  not_expr                       413      416
+   416  and_tail                       413        0
+   417  comparison                     415        0
+   418  arith_expr                     417      419
+   419  comparison_tail                417        0
+   420  term                           418      421
+   421  arith_tail                     418        0
+   422  factor                         420      423
+   423  term_tail                      420        0
+   424  primary                        422      425
+   425  postfix_tail                   422        0
+   426  identifier                     424      427  p
+   427  call_opt                       424        0
+   428  epsilon                        427        0
+   429  .                              425      430
+   430  field_name                     425      431
+   431  postfix_tail                   425        0
+   432  src                            430        0
+   433  epsilon                        431        0
+   434  epsilon                        423        0
+   435  epsilon                        421        0
+   436  epsilon                        419        0
+   437  epsilon                        416        0
+   438  epsilon                        414        0
+   439  epsilon                        411        0
+   440  epsilon                        383        0
+   441  else                           339      442
+   442  statement_list                 339        0
+   443  statement                      442      444
+   444  statement_list                 442        0
+   445  print_stmt                     443        0
+   446  print                          445      447
+   447  expression                     445      448
+   448  print_tail                     445        0
+   449  or_expr                        447        0
+   450  and_expr                       449      451
+   451  or_tail                        449        0
+   452  not_expr                       450      453
+   453  and_tail                       450        0
+   454  comparison                     452        0
+   455  arith_expr                     454      456
+   456  comparison_tail                454        0
+   457  term                           455      458
+   458  arith_tail                     455        0
+   459  factor                         457      460
+   460  term_tail                      457        0
+   461  primary                        459      462
+   462  postfix_tail                   459        0
+   463  string                         461        0  "denied by"
+   464  epsilon                        462        0
+   465  epsilon                        460        0
+   466  epsilon                        458        0
+   467  epsilon                        456        0
+   468  epsilon                        453        0
+   469  epsilon                        451        0
+   470  ,                              448      471
+   471  expression                     448      472
+   472  print_tail                     448        0
+   473  or_expr                        471        0
+   474  and_expr                       473      475
+   475  or_tail                        473        0
+   476  not_expr                       474      477
+   477  and_tail                       474        0
+   478  comparison                     476        0
+   479  arith_expr                     478      480
+   480  comparison_tail                478        0
+   481  term                           479      482
+   482  arith_tail                     479        0
+   483  factor                         481      484
+   484  term_tail                      481        0
+   485  primary                        483      486
+   486  postfix_tail                   483        0
+   487  identifier                     485      488  matched_rule
+   488  call_opt                       485        0
+   489  (                              488      490
+   490  argument_list                  488      491
+   491  )                              488        0
+   492  expression                     490      493
+   493  argument_tail                  490        0
+   494  or_expr                        492        0
+   495  and_expr                       494      496
+   496  or_tail                        494        0
+   497  not_expr                       495      498
+   498  and_tail                       495        0
+   499  comparison                     497        0
+   500  arith_expr                     499      501
+   501  comparison_tail                499        0
+   502  term                           500      503
+   503  arith_tail                     500        0
+   504  factor                         502      505
+   505  term_tail                      502        0
+   506  primary                        504      507
+   507  postfix_tail                   504        0
+   508  identifier                     506      509  p
+   509  call_opt                       506        0
+   510  epsilon                        509        0
+   511  epsilon                        507        0
+   512  epsilon                        505        0
+   513  epsilon                        503        0
+   514  epsilon                        501        0
+   515  epsilon                        498        0
+   516  epsilon                        496        0
+   517  epsilon                        493        0
+   518  epsilon                        486        0
+   519  epsilon                        484        0
+   520  epsilon                        482        0
+   521  epsilon                        480        0
+   522  epsilon                        477        0
+   523  epsilon                        475        0
+   524  epsilon                        472        0
+   525  epsilon                        444        0
+   526  epsilon                        333        0
+   527  epsilon                        175        0
+
+the same tree, one node on each line:
+
+program
+  statement_list
+    statement
+      assign_stmt
+        identifier  office
+        =
+        expression
+          or_expr
+            and_expr
+              not_expr
+                comparison
+                  arith_expr
+                    term
+                      factor
+                        primary
+                          address  10.0.0.0/24
+                        postfix_tail
+                          epsilon
+                      term_tail
+                        epsilon
+                    arith_tail
+                      epsilon
+                  comparison_tail
+                    epsilon
+              and_tail
+                epsilon
+            or_tail
+              epsilon
+    statement_list
+      statement
+        assign_stmt
+          identifier  web
+          =
+          expression
+            or_expr
+              and_expr
+                not_expr
+                  comparison
+                    arith_expr
+                      term
+                        factor
+                          primary
+                            address  192.168.1.10
+                          postfix_tail
+                            epsilon
+                        term_tail
+                          epsilon
+                      arith_tail
+                        epsilon
+                    comparison_tail
+                      epsilon
+                and_tail
+                  epsilon
+              or_tail
+                epsilon
+      statement_list
+        statement
+          rule_stmt
+            rule
+            identifier  ssh_office
+            =
+            action
+              allow
+            protocol_spec
+              tcp
+            from
+            addr_spec
+              identifier  office
+            to
+            addr_spec
+              any
+            port_opt
+              port
+              port_value
+                number  22
+              port_range_opt
+                epsilon
+        statement_list
+          statement
+            rule_stmt
+              rule
+              identifier  web_https
+              =
+              action
+                allow
+              protocol_spec
+                tcp
+              from
+              addr_spec
+                any
+              to
+              addr_spec
+                identifier  web
+              port_opt
+                port
+                port_value
+                  number  443
+                port_range_opt
+                  epsilon
+          statement_list
+            statement
+              rule_stmt
+                rule
+                identifier  web_http
+                =
+                action
+                  allow
+                protocol_spec
+                  tcp
+                from
+                addr_spec
+                  any
+                to
+                addr_spec
+                  identifier  web
+                port_opt
+                  port
+                  port_value
+                    number  80
+                  port_range_opt
+                    epsilon
+            statement_list
+              statement
+                rule_stmt
+                  rule
+                  identifier  block_rest
+                  =
+                  action
+                    deny
+                  protocol_spec
+                    any
+                  from
+                  addr_spec
+                    any
+                  to
+                  addr_spec
+                    any
+                  port_opt
+                    epsilon
+              statement_list
+                statement
+                  print_stmt
+                    print
+                    expression
+                      or_expr
+                        and_expr
+                          not_expr
+                            comparison
+                              arith_expr
+                                term
+                                  factor
+                                    primary
+                                      string  "Type one packet in program syntax"
+                                    postfix_tail
+                                      epsilon
+                                  term_tail
+                                    epsilon
+                                arith_tail
+                                  epsilon
+                              comparison_tail
+                                epsilon
+                          and_tail
+                            epsilon
+                        or_tail
+                          epsilon
+                    print_tail
+                      epsilon
+                statement_list
+                  statement
+                    input_stmt
+                      input
+                      identifier  p
+                  statement_list
+                    statement
+                      if_stmt
+                        if
+                        expression
+                          or_expr
+                            and_expr
+                              not_expr
+                                comparison
+                                  arith_expr
+                                    term
+                                      factor
+                                        primary
+                                          identifier  evaluate
+                                          call_opt
+                                            (
+                                            argument_list
+                                              expression
+                                                or_expr
+                                                  and_expr
+                                                    not_expr
+                                                      comparison
+                                                        arith_expr
+                                                          term
+                                                            factor
+                                                              primary
+                                                                identifier  p
+                                                                call_opt
+                                                                  epsilon
+                                                              postfix_tail
+                                                                epsilon
+                                                            term_tail
+                                                              epsilon
+                                                          arith_tail
+                                                            epsilon
+                                                        comparison_tail
+                                                          epsilon
+                                                    and_tail
+                                                      epsilon
+                                                  or_tail
+                                                    epsilon
+                                              argument_tail
+                                                epsilon
+                                            )
+                                        postfix_tail
+                                          epsilon
+                                      term_tail
+                                        epsilon
+                                    arith_tail
+                                      epsilon
+                                  comparison_tail
+                                    comp_op
+                                      ==
+                                    arith_expr
+                                      term
+                                        factor
+                                          primary
+                                            verdict
+                                              allow
+                                          postfix_tail
+                                            epsilon
+                                        term_tail
+                                          epsilon
+                                      arith_tail
+                                        epsilon
+                              and_tail
+                                epsilon
+                            or_tail
+                              epsilon
+                        then
+                        statement_list
+                          statement
+                            print_stmt
+                              print
+                              expression
+                                or_expr
+                                  and_expr
+                                    not_expr
+                                      comparison
+                                        arith_expr
+                                          term
+                                            factor
+                                              primary
+                                                string  "allowed by"
+                                              postfix_tail
+                                                epsilon
+                                            term_tail
+                                              epsilon
+                                          arith_tail
+                                            epsilon
+                                        comparison_tail
+                                          epsilon
+                                    and_tail
+                                      epsilon
+                                  or_tail
+                                    epsilon
+                              print_tail
+                                ,
+                                expression
+                                  or_expr
+                                    and_expr
+                                      not_expr
+                                        comparison
+                                          arith_expr
+                                            term
+                                              factor
+                                                primary
+                                                  identifier  matched_rule
+                                                  call_opt
+                                                    (
+                                                    argument_list
+                                                      expression
+                                                        or_expr
+                                                          and_expr
+                                                            not_expr
+                                                              comparison
+                                                                arith_expr
+                                                                  term
+                                                                    factor
+                                                                      primary
+                                                                        identifier  p
+                                                                        call_opt
+                                                                          epsilon
+                                                                      postfix_tail
+                                                                        epsilon
+                                                                    term_tail
+                                                                      epsilon
+                                                                  arith_tail
+                                                                    epsilon
+                                                                comparison_tail
+                                                                  epsilon
+                                                            and_tail
+                                                              epsilon
+                                                          or_tail
+                                                            epsilon
+                                                      argument_tail
+                                                        epsilon
+                                                    )
+                                                postfix_tail
+                                                  epsilon
+                                              term_tail
+                                                epsilon
+                                            arith_tail
+                                              epsilon
+                                          comparison_tail
+                                            epsilon
+                                      and_tail
+                                        epsilon
+                                    or_tail
+                                      epsilon
+                                print_tail
+                                  epsilon
+                          statement_list
+                            epsilon
+                        else_part
+                          else
+                          statement_list
+                            statement
+                              if_stmt
+                                if
+                                expression
+                                  or_expr
+                                    and_expr
+                                      not_expr
+                                        comparison
+                                          arith_expr
+                                            term
+                                              factor
+                                                primary
+                                                  identifier  p
+                                                  call_opt
+                                                    epsilon
+                                                postfix_tail
+                                                  .
+                                                  field_name
+                                                    src
+                                                  postfix_tail
+                                                    epsilon
+                                              term_tail
+                                                epsilon
+                                            arith_tail
+                                              epsilon
+                                          comparison_tail
+                                            comp_op
+                                              within
+                                            arith_expr
+                                              term
+                                                factor
+                                                  primary
+                                                    identifier  office
+                                                    call_opt
+                                                      epsilon
+                                                  postfix_tail
+                                                    epsilon
+                                                term_tail
+                                                  epsilon
+                                              arith_tail
+                                                epsilon
+                                      and_tail
+                                        epsilon
+                                    or_tail
+                                      epsilon
+                                then
+                                statement_list
+                                  statement
+                                    print_stmt
+                                      print
+                                      expression
+                                        or_expr
+                                          and_expr
+                                            not_expr
+                                              comparison
+                                                arith_expr
+                                                  term
+                                                    factor
+                                                      primary
+                                                        string  "denied, internal source"
+                                                      postfix_tail
+                                                        epsilon
+                                                    term_tail
+                                                      epsilon
+                                                  arith_tail
+                                                    epsilon
+                                                comparison_tail
+                                                  epsilon
+                                            and_tail
+                                              epsilon
+                                          or_tail
+                                            epsilon
+                                      print_tail
+                                        ,
+                                        expression
+                                          or_expr
+                                            and_expr
+                                              not_expr
+                                                comparison
+                                                  arith_expr
+                                                    term
+                                                      factor
+                                                        primary
+                                                          identifier  p
+                                                          call_opt
+                                                            epsilon
+                                                        postfix_tail
+                                                          .
+                                                          field_name
+                                                            src
+                                                          postfix_tail
+                                                            epsilon
+                                                      term_tail
+                                                        epsilon
+                                                    arith_tail
+                                                      epsilon
+                                                  comparison_tail
+                                                    epsilon
+                                              and_tail
+                                                epsilon
+                                            or_tail
+                                              epsilon
+                                        print_tail
+                                          epsilon
+                                  statement_list
+                                    epsilon
+                                else_part
+                                  else
+                                  statement_list
+                                    statement
+                                      print_stmt
+                                        print
+                                        expression
+                                          or_expr
+                                            and_expr
+                                              not_expr
+                                                comparison
+                                                  arith_expr
+                                                    term
+                                                      factor
+                                                        primary
+                                                          string  "denied by"
+                                                        postfix_tail
+                                                          epsilon
+                                                      term_tail
+                                                        epsilon
+                                                    arith_tail
+                                                      epsilon
+                                                  comparison_tail
+                                                    epsilon
+                                              and_tail
+                                                epsilon
+                                            or_tail
+                                              epsilon
+                                        print_tail
+                                          ,
+                                          expression
+                                            or_expr
+                                              and_expr
+                                                not_expr
+                                                  comparison
+                                                    arith_expr
+                                                      term
+                                                        factor
+                                                          primary
+                                                            identifier  matched_rule
+                                                            call_opt
+                                                              (
+                                                              argument_list
+                                                                expression
+                                                                  or_expr
+                                                                    and_expr
+                                                                      not_expr
+                                                                        comparison
+                                                                          arith_expr
+                                                                            term
+                                                                              factor
+                                                                                primary
+                                                                                  identifier  p
+                                                                                  call_opt
+                                                                                    epsilon
+                                                                                postfix_tail
+                                                                                  epsilon
+                                                                              term_tail
+                                                                                epsilon
+                                                                            arith_tail
+                                                                              epsilon
+                                                                          comparison_tail
+                                                                            epsilon
+                                                                      and_tail
+                                                                        epsilon
+                                                                    or_tail
+                                                                      epsilon
+                                                                argument_tail
+                                                                  epsilon
+                                                              )
+                                                          postfix_tail
+                                                            epsilon
+                                                        term_tail
+                                                          epsilon
+                                                      arith_tail
+                                                        epsilon
+                                                    comparison_tail
+                                                      epsilon
+                                                and_tail
+                                                  epsilon
+                                              or_tail
+                                                epsilon
+                                          print_tail
+                                            epsilon
+                                    statement_list
+                                      epsilon
+                                end
+                            statement_list
+                              epsilon
+                        end
+                    statement_list
+                      epsilon

@@ -1,0 +1,126 @@
+parse tree as a table. sibling is the next node with the same father, 0 if there is none
+
+ index  symbol                      father  sibling  lexeme
+     1  program                          0        0
+     2  statement_list                   1        0
+     3  statement                        2        4
+     4  statement_list                   2        0
+     5  assign_stmt                      3        0
+     6  identifier                       5        7  x
+     7  =                                5        8
+     8  expression                       5        0
+     9  or_expr                          8        0
+    10  and_expr                         9       11
+    11  or_tail                          9        0
+    12  not_expr                        10       13
+    13  and_tail                        10        0
+    14  comparison                      12        0
+    15  arith_expr                      14       16
+    16  comparison_tail                 14        0
+    17  term                            15       18
+    18  arith_tail                      15        0
+    19  factor                          17       20
+    20  term_tail                       17        0
+    21  primary                         19       22
+    22  postfix_tail                    19        0
+    23  number                          21        0  5
+    24  epsilon                         22        0
+    25  epsilon                         20        0
+    26  epsilon                         18        0
+    27  epsilon                         16        0
+    28  epsilon                         13        0
+    29  epsilon                         11        0
+    30  statement                        4       31
+    31  statement_list                   4        0
+    32  print_stmt                      30        0
+    33  print                           32       34
+    34  expression                      32       35
+    35  print_tail                      32        0
+    36  or_expr                         34        0
+    37  and_expr                        36       38
+    38  or_tail                         36        0
+    39  not_expr                        37       40
+    40  and_tail                        37        0
+    41  comparison                      39        0
+    42  arith_expr                      41       43
+    43  comparison_tail                 41        0
+    44  term                            42       45
+    45  arith_tail                      42        0
+    46  factor                          44       47
+    47  term_tail                       44        0
+    48  primary                         46       49
+    49  postfix_tail                    46        0
+    50  identifier                      48       51  x
+    51  call_opt                        48        0
+    52  epsilon                         51        0
+    53  epsilon                         49        0
+    54  epsilon                         47        0
+    55  epsilon                         45        0
+    56  epsilon                         43        0
+    57  epsilon                         40        0
+    58  epsilon                         38        0
+    59  epsilon                         35        0
+    60  epsilon                         31        0
+
+the same tree, one node on each line:
+
+program
+  statement_list
+    statement
+      assign_stmt
+        identifier  x
+        =
+        expression
+          or_expr
+            and_expr
+              not_expr
+                comparison
+                  arith_expr
+                    term
+                      factor
+                        primary
+                          number  5
+                        postfix_tail
+                          epsilon
+                      term_tail
+                        epsilon
+                    arith_tail
+                      epsilon
+                  comparison_tail
+                    epsilon
+              and_tail
+                epsilon
+            or_tail
+              epsilon
+    statement_list
+      statement
+        print_stmt
+          print
+          expression
+            or_expr
+              and_expr
+                not_expr
+                  comparison
+                    arith_expr
+                      term
+                        factor
+                          primary
+                            identifier  x
+                            call_opt
+                              epsilon
+                          postfix_tail
+                            epsilon
+                        term_tail
+                          epsilon
+                      arith_tail
+                        epsilon
+                    comparison_tail
+                      epsilon
+                and_tail
+                  epsilon
+              or_tail
+                epsilon
+          print_tail
+            epsilon
+      statement_list
+        epsilon

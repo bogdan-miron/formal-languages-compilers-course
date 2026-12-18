@@ -1,4 +1,7 @@
-# Prompts used for lab 8
+# Prompts for the extra parser of lab 8 (rdparser.c)
+
+These are the prompts of the extra generated recursive descent parser. The prompts for the lab 7 parser,
+which is the main part of the lab, are in the documentation (section R1).
 
 Both prompts were sent to Claude (Anthropic), one after the other, in the same conversation.
 The answer to prompt 1 is `rdparser_v1.c`, the answer to prompt 2 is `rdparser.c`.

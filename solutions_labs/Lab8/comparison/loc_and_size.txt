@@ -1,18 +1,30 @@
 lines of code (code lines = without blank lines and comment lines)
-lab 6: miniwall.y                                  317 lines    257 code lines
-lab 6: miniwall.tab.c                             2487 lines   1812 code lines
-lab 6: main.c                                      288 lines    242 code lines
-lab 6: parser.h                                     16 lines      8 code lines
-rdparser_v1.c (first generated version)    704 lines    611 code lines
-rdparser.c (fixed version)    749 lines    641 code lines
 
-sizes of the C files in bytes
- 10905 lab 6: miniwall.y
- 86415 lab 6: miniwall.tab.c
- 19355 rdparser.c
-116675 total
+lab 7 parser (hand written, by Claude, as delivered):
+  grammar.c      256 lines   228 code lines
+  parse.c        216 lines   184 code lines
+  main.c         198 lines   171 code lines
+  grammar.h       56 lines    37 code lines
+  parse.h         35 lines    23 code lines
+  total                      643 code lines
+  grammars/miniwall_grammar.txt: 100 productions, one per line (the grammar is data, not code)
+lab 7 parser fixed: only parse.c changed (233 lines, 198 code lines; 21 lines differ), total 657 code lines
 
-binaries built with -O2 (size command): text+data+bss in bytes
-   text	   data	    bss	    dec	    hex	filename
-  44287	   1764	  45128	  91179	  1642b	bison program (lab 6)
-  15250	   1208	   4296	  20754	   5112	rdparser
+bison parser (lab 6):
+  miniwall.y           317 lines   257 code lines   (the grammar, written by hand)
+  miniwall.tab.c      2487 lines  1812 code lines   (made by bison, nobody reads it)
+  main.c               288 lines   242 code lines
+  parser.h              16 lines     8 code lines
+  the part you write: 257 (grammar) + 242 (main.c) + 8 = 507 code lines; with the generated file 2319
+
+generated rdparser (grammar translated to C by Claude, extra):
+  rdparser_v1.c  704 lines  611 code lines (first version)
+  rdparser.c     749 lines  641 code lines (fixed version)
+
+binaries built with -O2 (size command), bytes
+          text    data     bss
+lab 7     18441    840  442176   (as delivered; fixed: text 18860)
+lab 6     44287   1764   45128   (the whole program with the scanner)
+rdparser  15250   1208    4296
+
+the big bss of lab 7 is the fixed size arrays for the grammar (up to 256 symbols, 300 productions and the parsing table). The stack and the tree grow with realloc.

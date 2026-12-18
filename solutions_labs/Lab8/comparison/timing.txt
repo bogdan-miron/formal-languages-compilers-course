@@ -1,0 +1,36 @@
+time in seconds, median of 3 to 5 runs, gcc, output written to /dev/null so the disk does not count.
+tokens = number of tokens of the random MiniWall program. "-" = not measured, it would take hours.
+whole = read the PIF, parse, write all the output files. parse only = only the parser, no output written
+(for this I used copies of the programs with the output calls removed; the delivered code is not changed).
+
+-O2
+tokens   | lab 7 as delivered  | lab 7 fixed         | bison (lab 6)       | rdparser
+         | whole   parse only  | whole   parse only  | whole   parse only  | parse only
+1009     | 0.097   0.002       | 0.094   0.002       | 0.001   0.001       | 0.001
+2017     | 0.392   0.003       | 0.006   0.002       | 0.002   0.001       | 0.001
+4036     | 1.462   0.004       | 0.011   0.003       | 0.004   0.001       | 0.001
+8007     | 7.208   0.007       | 0.020   0.004       | 0.006   0.002       | 0.002
+100025   | -       0.082       | 0.259   0.031       | 0.065   0.018       | 0.012
+400003   | -       0.297       | 0.953   0.128       | 0.259   0.059       | 0.049
+
+-O0
+tokens   | lab 7 as delivered  | lab 7 fixed         | bison (lab 6)       | rdparser
+         | whole   parse only  | whole   parse only  | whole   parse only  | parse only
+1009     | 0.099   0.003       | 0.101   0.002       | 0.002   0.001       | 0.001
+2017     | 0.412   0.004       | 0.007   0.003       | 0.002   0.001       | 0.001
+4036     | 1.594   0.005       | 0.011   0.003       | 0.003   0.001       | 0.001
+8007     | 6.577   0.009       | 0.022   0.006       | 0.007   0.002       | 0.002
+100025   | -       0.092       | 0.247   0.042       | 0.089   0.018       | 0.025
+400003   | -       0.376       | 1.153   0.185       | 0.355   0.112       | 0.059
+
+how to read it:
+- lab 7 as delivered: the whole run grows with the square of the program (1000 tokens 0.1 s, 2000 0.4 s,
+  4000 1.5 s, 8000 7 s) because the derivation file and the indented tree get longer and longer lines.
+  The parsing itself is fast (0.007 s at 8000 tokens).
+- lab 7 fixed: the two files are only written when they are short (limit 5000 steps / 5000 nodes), and the
+  parser does not build a text for the token on every step any more. At 1009 tokens the files are still
+  written (0.094 s); from 2000 tokens they are not.
+- lab 7 fixed against bison, parse only: about 2 times slower at O2 (0.128 against 0.059 s for 400003
+  tokens), because lab 7 reads the table at run time and bison has it compiled in.
+- whole program, fixed lab 7 is about 3.7 times slower than bison at 400003 tokens (0.95 against 0.26 s):
+  it writes the whole tree table (father and sibling for every node), the lab 6 program writes less.

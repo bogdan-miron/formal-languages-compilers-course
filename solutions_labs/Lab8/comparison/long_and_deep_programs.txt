@@ -1,15 +1,19 @@
-program                       size | bison (lab 6, as it is)          | bison, stack limit raised        | rd, first version    | rd, fixed version
-statements in a row           9000 | accepted                         | accepted                         | accepted             | accepted
-statements in a row          12000 | memory exhausted (syntax error)  | accepted                         | accepted             | accepted
-statements in a row        1000000 | memory exhausted (syntax error)  | accepted                         | crash (signal 11)    | accepted
-'or' in a row                 9000 | memory exhausted (syntax error)  | accepted                         | accepted             | accepted
-'or' in a row                12000 | memory exhausted (syntax error)  | accepted                         | accepted             | accepted
-'or' in a row              1000000 | memory exhausted (syntax error)  | accepted                         | crash (signal 11)    | accepted
-nested if                     1000 | accepted                         | accepted                         | accepted             | accepted
-nested if                     5000 | memory exhausted (syntax error)  | accepted                         | accepted             | accepted
-nested if                     9000 | memory exhausted (syntax error)  | accepted                         | accepted             | accepted
-nested if                    20000 | memory exhausted (syntax error)  | accepted                         | accepted             | too deep (syntax error)
-nested parentheses            1000 | accepted                         | accepted                         | accepted             | accepted
-nested parentheses            9000 | accepted                         | accepted                         | accepted             | accepted
-nested parentheses           20000 | memory exhausted (syntax error)  | accepted                         | accepted             | too deep (syntax error)
-nested parentheses          100000 | memory exhausted (syntax error)  | accepted                         | crash (signal 11)    | too deep (syntax error)
+long and deep programs: what each parser answers
+"too slow" = no answer in 15 to 25 seconds, I stopped it
+
+program                         size | bison (lab 6)      | bison, stack limit raised | lab 7 as delivered | lab 7 fixed | generated rdparser
+statements in a row             9000 | accepted           | accepted                  | too slow           | accepted    | accepted
+statements in a row            12000 | memory exhausted   | accepted                  | too slow           | accepted    | accepted
+statements in a row          1000000 | memory exhausted   | accepted                  | too slow           | accepted    | accepted
+'or' in a row                  12000 | memory exhausted   | accepted                  | too slow           | accepted    | accepted
+'or' in a row                1000000 | memory exhausted   | accepted                  | too slow           | accepted    | accepted
+nested if                       5000 | memory exhausted   | accepted                  | too slow           | accepted    | accepted
+nested if                      20000 | memory exhausted   | accepted                  | too slow           | accepted    | too deep (my limit)
+nested parentheses              9000 | accepted           | accepted                  | too slow           | accepted    | accepted
+nested parentheses            100000 | memory exhausted   | accepted                  | too slow           | accepted    | too deep (my limit)
+
+"memory exhausted" is the bison stack limit (10000 entries by default). The lab 6 parser reports it as a syntax
+error although the program is correct. "stack limit raised" = the same parser built with -DYYMAXDEPTH=100000000.
+"too deep (my limit)": the generated rdparser stops at a nesting of 10000 on purpose, to avoid a crash.
+The first version of the generated parser (rdparser_v1.c, no loops, no limit) crashed with signal 11 at 1000000
+statements, 1000000 'or' and 100000 nested parentheses.

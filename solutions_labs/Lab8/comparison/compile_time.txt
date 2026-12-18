@@ -1,5 +1,10 @@
-median of 10 runs, in seconds
-bison step (miniwall.y to miniwall.tab.c): 0.070
-     miniwall.tab.c alone       rdparser.c alone       bison program (6 files)        rdparser program (1 file)
--O0  0.035                      0.053                  0.231                          0.064
--O2  0.116                      0.168                  0.711                          0.172
+compile time in seconds, median of 10 runs
+the lab 6 program has 6 files because it also has the scanner (flex) parts and the PIF/symbol table code,
+so only the first two columns are really comparable with each other.
+
+        lab 7 parser as delivered | lab 7 parser fixed | bison step (miniwall.y to .tab.c) | miniwall.tab.c alone | rdparser.c alone | lab 6 program (6 files)
+-O0     0.114                     | 0.121              | 0.070                             | 0.035                | 0.053            | 0.231
+-O2     0.383                     | 0.372              | 0.070                             | 0.116                | 0.168            | 0.711
+
+lab 7 parser = grammar.c + parse.c + main.c (3 files). It needs no generator step. bison needs the
+bison step first (0.07 s), and the grammar file of lab 7 is read when the program runs, not when it is compiled.

@@ -1,0 +1,7 @@
+string of productions, in the order they were used (it is a leftmost derivation):
+
+1 3 
+
+2 productions:
+   1  program -> statement_list
+   3  statement_list -> epsilon

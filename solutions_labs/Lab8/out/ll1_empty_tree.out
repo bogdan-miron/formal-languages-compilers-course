@@ -1,0 +1,12 @@
+parse tree as a table. sibling is the next node with the same father, 0 if there is none
+
+ index  symbol                      father  sibling  lexeme
+     1  program                          0        0
+     2  statement_list                   1        0
+     3  epsilon                          2        0
+
+the same tree, one node on each line:
+
+program
+  statement_list
+    epsilon

@@ -1,0 +1,43 @@
+derivation: the number is the production used in that step
+
+      program
+   1 => statement_list
+   2 => statement statement_list
+   5 => assign_stmt statement_list
+  26 => identifier = expression statement_list
+  37 => identifier = or_expr statement_list
+  38 => identifier = and_expr or_tail statement_list
+  41 => identifier = not_expr and_tail or_tail statement_list
+  45 => identifier = comparison and_tail or_tail statement_list
+  46 => identifier = arith_expr comparison_tail and_tail or_tail statement_list
+  56 => identifier = term arith_tail comparison_tail and_tail or_tail statement_list
+  61 => identifier = factor term_tail arith_tail comparison_tail and_tail or_tail statement_list
+  67 => identifier = primary postfix_tail term_tail arith_tail comparison_tail and_tail or_tail statement_list
+  75 => identifier = number postfix_tail term_tail arith_tail comparison_tail and_tail or_tail statement_list
+  70 => identifier = number term_tail arith_tail comparison_tail and_tail or_tail statement_list
+  63 => identifier = number arith_tail comparison_tail and_tail or_tail statement_list
+  58 => identifier = number comparison_tail and_tail or_tail statement_list
+  48 => identifier = number and_tail or_tail statement_list
+  43 => identifier = number or_tail statement_list
+  40 => identifier = number statement_list
+   2 => identifier = number statement statement_list
+   9 => identifier = number print_stmt statement_list
+  34 => identifier = number print expression print_tail statement_list
+  37 => identifier = number print or_expr print_tail statement_list
+  38 => identifier = number print and_expr or_tail print_tail statement_list
+  41 => identifier = number print not_expr and_tail or_tail print_tail statement_list
+  45 => identifier = number print comparison and_tail or_tail print_tail statement_list
+  46 => identifier = number print arith_expr comparison_tail and_tail or_tail print_tail statement_list
+  56 => identifier = number print term arith_tail comparison_tail and_tail or_tail print_tail statement_list
+  61 => identifier = number print factor term_tail arith_tail comparison_tail and_tail or_tail print_tail statement_list
+  67 => identifier = number print primary postfix_tail term_tail arith_tail comparison_tail and_tail or_tail print_tail statement_list
+  80 => identifier = number print identifier call_opt postfix_tail term_tail arith_tail comparison_tail and_tail or_tail print_tail statement_list
+  85 => identifier = number print identifier postfix_tail term_tail arith_tail comparison_tail and_tail or_tail print_tail statement_list
+  70 => identifier = number print identifier term_tail arith_tail comparison_tail and_tail or_tail print_tail statement_list
+  63 => identifier = number print identifier arith_tail comparison_tail and_tail or_tail print_tail statement_list
+  58 => identifier = number print identifier comparison_tail and_tail or_tail print_tail statement_list
+  48 => identifier = number print identifier and_tail or_tail print_tail statement_list
+  43 => identifier = number print identifier or_tail print_tail statement_list
+  40 => identifier = number print identifier print_tail statement_list
+  36 => identifier = number print identifier statement_list
+   3 => identifier = number print identifier
